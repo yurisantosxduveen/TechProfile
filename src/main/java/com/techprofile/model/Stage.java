@@ -1,15 +1,15 @@
 package com.techprofile.model;
 
+ // representa os dados da etapa do projeto, exem: Criar repositorio
 public class Stage {
 
     private long id;
     private String nome;
     private String descricao;
 
-
     public Stage(long id, String nome, String descricao){
         this.id = id;
-        Validacao(nome);
+        ValidarNome(nome);
         this.nome = nome;
         this.descricao = descricao;
 
@@ -24,7 +24,7 @@ public class Stage {
     }
 
     public void setNome(String nome) {
-        Validacao(nome);
+        ValidarNome(nome);
         this.nome = nome;
     }
 

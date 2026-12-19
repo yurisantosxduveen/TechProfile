@@ -1,9 +1,13 @@
 package com.techprofile.model;
 
+import java.util.ArrayList;
+import java.util.List;
+// Representa os dados de um projeto
 public class Project {
     private final long id;
     private String nome;
     private String descricao;
+    private List<Stage> objetosStage = new ArrayList<>();
 
     public Project(long id, String nome, String descricao) {
         this.id = id;
