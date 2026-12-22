@@ -2,10 +2,13 @@ package com.techprofile.controller;
 
 import com.techprofile.dto.DeveloperProfileRequest;
 import com.techprofile.dto.DeveloperProfileResponse;
+import com.techprofile.model.DeveloperProfile;
 import com.techprofile.service.DeveloperProfileService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.RequestEntity;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -35,6 +38,33 @@ public class DeveloperProfileController {
         List<DeveloperProfileResponse> response = service.findAll();
 
         return ResponseEntity.ok(response);
+
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<DeveloperProfileResponse> findById(@PathVariable Long id) {
+
+        DeveloperProfileResponse response = service.findById(id);
+
+        return ResponseEntity.ok(response);
+
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<DeveloperProfileResponse> updateProfile(
+            @PathVariable Long id, @Valid @RequestBody DeveloperProfileRequest request) {
+
+        DeveloperProfileResponse response = service.updateProfile(id, request);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteProfile(@PathVariable Long id) {
+
+        service.deletarProfile(id);
+
+        return ResponseEntity.noContent().build();
 
     }
 
