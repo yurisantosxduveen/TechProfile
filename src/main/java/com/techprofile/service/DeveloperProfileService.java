@@ -6,6 +6,7 @@ import com.techprofile.exception.ProfileNotFoundException;
 import com.techprofile.model.DeveloperProfile;
 import org.springframework.stereotype.Service;
 
+import java.time.chrono.IsoEra;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicLong;
@@ -44,10 +45,7 @@ public class DeveloperProfileService {
 
     public DeveloperProfileResponse findById(Long id) {
 
-        DeveloperProfile profile = profiles.stream()
-                .filter(p -> p.getId().equals(id))
-                .findFirst()
-                .orElseThrow(() -> new ProfileNotFoundException(id));
+        DeveloperProfile profile = findProfileById(id);
 
         return toResponse(profile);
 
@@ -66,12 +64,18 @@ public class DeveloperProfileService {
 
     }
 
-    public DeveloperProfileResponse updateProfile(Long id, DeveloperProfileRequest request) {
+    private DeveloperProfile findProfileById(Long id) {
 
-        DeveloperProfile profile = profiles.stream()
+        return profiles.stream()
                 .filter(p -> p.getId().equals(id))
                 .findFirst()
                 .orElseThrow(() -> new ProfileNotFoundException(id));
+
+    }
+
+    public DeveloperProfileResponse updateProfile(Long id, DeveloperProfileRequest request) {
+
+        DeveloperProfile profile = findProfileById(id);
 
         profile.setName(request.name());
         profile.setUsername(request.username());
@@ -86,10 +90,7 @@ public class DeveloperProfileService {
 
     public void deletarProfile(Long id) {
 
-        DeveloperProfile profile = profiles.stream()
-                .filter(p -> p.getId().equals(id))
-                .findFirst()
-                .orElseThrow(() -> new ProfileNotFoundException(id));
+        DeveloperProfile profile = findProfileById(id);
 
         profiles.remove(profile);
 
