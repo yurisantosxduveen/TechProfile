@@ -2,6 +2,7 @@ package com.techprofile.service;
 
 import com.techprofile.dto.DeveloperProfileRequest;
 import com.techprofile.dto.DeveloperProfileResponse;
+import com.techprofile.exception.ProfileNotFoundException;
 import com.techprofile.model.DeveloperProfile;
 import org.springframework.stereotype.Service;
 
@@ -46,7 +47,7 @@ public class DeveloperProfileService {
         DeveloperProfile profile = profiles.stream()
                 .filter(p -> p.getId().equals(id))
                 .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Perfil não encontrado"));
+                .orElseThrow(() -> new ProfileNotFoundException(id));
 
         return toResponse(profile);
 
@@ -70,7 +71,7 @@ public class DeveloperProfileService {
         DeveloperProfile profile = profiles.stream()
                 .filter(p -> p.getId().equals(id))
                 .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Perfil não encontrado"));
+                .orElseThrow(() -> new ProfileNotFoundException(id));
 
         profile.setName(request.name());
         profile.setUsername(request.username());
@@ -88,7 +89,7 @@ public class DeveloperProfileService {
         DeveloperProfile profile = profiles.stream()
                 .filter(p -> p.getId().equals(id))
                 .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Perfil não encontrado"));
+                .orElseThrow(() -> new ProfileNotFoundException(id));
 
         profiles.remove(profile);
 
