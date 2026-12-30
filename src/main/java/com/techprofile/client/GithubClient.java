@@ -1,10 +1,13 @@
 package com.techprofile.client;
 
+import com.techprofile.dto.GithubRepoResponse;
 import com.techprofile.dto.GithubUserResponse;
 import com.techprofile.exception.GithubUserNotFoundException;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
+
+import java.util.List;
 
 @Component
 public class GithubClient {
@@ -26,4 +29,22 @@ public class GithubClient {
         }
     }
 
-}
+    public List<GithubRepoResponse> buscarRepositorios(String username) {
+
+        try {
+
+            GithubRepoResponse[] repos = restClient.get()
+                    .uri("/users/{username}/repos", username)
+                    .retrieve()
+                    .body(GithubRepoResponse[].class);
+
+            return List.of(repos);
+
+            } catch (HttpClientErrorException.NotFound ex) {
+                throw new RuntimeException(e);
+            }
+
+        }
+
+    }
+
