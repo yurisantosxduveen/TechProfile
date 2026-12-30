@@ -41,7 +41,7 @@ public class GithubClient {
             return List.of(repos);
 
             } catch (HttpClientErrorException.NotFound ex) {
-                throw new RuntimeException(e);
+                throw new GithubUserNotFoundException(username);
             }
 
         }
