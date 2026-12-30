@@ -3,6 +3,7 @@ package com.techprofile.controller;
 import com.techprofile.client.GithubClient;
 import com.techprofile.dto.GithubRepoResponse;
 import com.techprofile.dto.GithubUserResponse;
+import com.techprofile.service.GithubService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,9 +14,11 @@ import java.util.List;
 public class GitHubController {
 
     private final GithubClient client;
+    private final GithubService service;
 
-    public GitHubController(GithubClient client) {
+    public GitHubController(GithubClient client, GithubService service) {
         this.client = client;
+        this.service = service;
     }
 
     @GetMapping("/{username}")
@@ -32,6 +35,15 @@ public class GitHubController {
         List<GithubRepoResponse> response = client.buscarRepositorios(username);
 
         return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/{username}/estrelas")
+    public ResponseEntity<Integer> totalEstrelas(@PathVariable String username) {
+
+        int total = service.calcularTotalEstrelas(username);
+
+        return ResponseEntity.ok(total);
+
     }
 
 

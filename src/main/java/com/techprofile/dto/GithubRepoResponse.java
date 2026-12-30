@@ -13,7 +13,7 @@ public record GithubRepoResponse(
         @JsonProperty("language")
         String linguagem,
 
-        @JsonProperty("Stargazers_count")
+        @JsonProperty("stargazers_count")
         Integer estrelas,
 
         @JsonProperty("html_url")
