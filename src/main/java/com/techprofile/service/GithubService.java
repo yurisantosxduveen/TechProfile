@@ -1,7 +1,9 @@
 package com.techprofile.service;
 
 import com.techprofile.client.GithubClient;
+import com.techprofile.dto.GithubPerfilResponse;
 import com.techprofile.dto.GithubRepoResponse;
+import com.techprofile.dto.GithubUserResponse;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -27,6 +29,23 @@ public class GithubService {
 
         return total;
 
+    }
+
+    public GithubPerfilResponse montarPerfil(String username) {
+
+        GithubUserResponse usuario = client.buscarUsuario(username);
+        List<GithubRepoResponse> projetos = client.buscarRepositorios(username);
+        int totalEstrelas = calcularTotalEstrelas(username);
+
+        return new GithubPerfilResponse(
+                usuario.usuario(),
+                usuario.nome(),
+                usuario.biografia(),
+                usuario.seguidores(),
+                usuario.fotoUrl(),
+                totalEstrelas,
+                projetos
+        );
     }
 
 }

@@ -1,6 +1,7 @@
 package com.techprofile.controller;
 
 import com.techprofile.client.GithubClient;
+import com.techprofile.dto.GithubPerfilResponse;
 import com.techprofile.dto.GithubRepoResponse;
 import com.techprofile.dto.GithubUserResponse;
 import com.techprofile.service.GithubService;
@@ -43,6 +44,15 @@ public class GitHubController {
         int total = service.calcularTotalEstrelas(username);
 
         return ResponseEntity.ok(total);
+
+    }
+
+    @GetMapping("/{username}/perfil")
+    public ResponseEntity<GithubPerfilResponse> perfilCompleto(@PathVariable String username) {
+
+        GithubPerfilResponse response = service.montarPerfil(username);
+
+        return ResponseEntity.ok(response);
 
     }
 
