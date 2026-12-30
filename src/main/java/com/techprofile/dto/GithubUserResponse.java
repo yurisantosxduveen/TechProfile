@@ -16,7 +16,7 @@ public record GithubUserResponse(
         @JsonProperty("followers")
         Integer seguidores,
 
-        @JsonProperty("avatar-url")
+        @JsonProperty("avatar_url")
         String fotoUrl
 
 ) {

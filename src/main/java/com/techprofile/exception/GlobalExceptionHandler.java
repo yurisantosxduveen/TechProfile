@@ -19,5 +19,13 @@ public class GlobalExceptionHandler {
                     .body(Map.of("mensagem", ex.getMessage()));
 
         }
+
+    @ExceptionHandler(GithubUserNotFoundException.class)
+    public ResponseEntity<Map<String, String>> tratar(GithubUserNotFoundException ex) {
+
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(Map.of("mensagem", ex.getMessage()));
+    }
 }
 
