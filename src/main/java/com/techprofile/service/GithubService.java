@@ -4,6 +4,7 @@ import com.techprofile.client.GithubClient;
 import com.techprofile.dto.GithubPerfilResponse;
 import com.techprofile.dto.GithubRepoResponse;
 import com.techprofile.dto.GithubUserResponse;
+import org.springframework.boot.autoconfigure.info.ProjectInfoProperties;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -21,13 +22,7 @@ public class GithubService {
 
         List<GithubRepoResponse> repos = client.buscarRepositorios(username);
 
-        int total = 0;
-
-        for (GithubRepoResponse repo : repos) {
-            total = total + repo.estrelas();
-        }
-
-        return total;
+        return somarEstrelas(repos) ;
 
     }
 
@@ -35,7 +30,7 @@ public class GithubService {
 
         GithubUserResponse usuario = client.buscarUsuario(username);
         List<GithubRepoResponse> projetos = client.buscarRepositorios(username);
-        int totalEstrelas = calcularTotalEstrelas(username);
+        int totalEstrelas = somarEstrelas(projetos);
 
         return new GithubPerfilResponse(
                 usuario.usuario(),
@@ -46,6 +41,18 @@ public class GithubService {
                 totalEstrelas,
                 projetos
         );
+    }
+
+    private int somarEstrelas(List<GithubRepoResponse> repos) {
+
+        int total = 0;
+
+        for (GithubRepoResponse repo : repos) {
+            total = total + repo.estrelas();
+        }
+
+        return total;
+
     }
 
 }
