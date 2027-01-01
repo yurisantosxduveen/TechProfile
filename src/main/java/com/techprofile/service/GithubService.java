@@ -4,7 +4,6 @@ import com.techprofile.client.GithubClient;
 import com.techprofile.dto.GithubPerfilResponse;
 import com.techprofile.dto.GithubRepoResponse;
 import com.techprofile.dto.GithubUserResponse;
-import org.springframework.boot.autoconfigure.info.ProjectInfoProperties;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
