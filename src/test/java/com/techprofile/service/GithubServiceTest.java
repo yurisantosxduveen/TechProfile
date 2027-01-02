@@ -3,6 +3,8 @@ package com.techprofile.service;
 import com.techprofile.client.GithubClient;
 import com.techprofile.dto.GithubRepoResponse;
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.Mockito.mock;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -27,6 +29,18 @@ class GithubServiceTest {
         int total = service.calcularTotalEstrelas("yuri");
 
         assertEquals(3 + 2, total);
+
+    }
+
+    @Test
+    void deveRetornarZeroQuandoNaoTiverProjetos() {
+
+        when(client.buscarRepositorios("yuri")).thenReturn(List.of());
+
+        int total = service.calcularTotalEstrelas("yuri");
+
+        assertEquals(0, total);
+
     }
 
 }
